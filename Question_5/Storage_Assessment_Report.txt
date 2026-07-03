@@ -1,0 +1,39 @@
+Storage Health Assessment and Documentation
+
+1. Available Storage Devices:
+   - `sda` 356.9M disk
+   - `sdb` 159.4M disk
+   - `sdc` 2G disk [SWAP]
+   - `sdd` 1T disk mounted at `/mnt/wslg/distro`
+
+2. Mounted File Systems:
+   - `/dev/sdd` is mounted as `/` with 1007G total capacity.
+   - `rootfs` is mounted on `/init`.
+   - Several `tmpfs` and `none` file systems provide ephemeral runtime mounts for `/dev/shm`, `/run`, `/run/lock`, `/run/user`, and WSL-related paths.
+   - Windows mount points are visible: `C:\` mounted at `/mnt/c` and `D:\` mounted at `/mnt/d`.
+
+3. Disk Usage Statistics:
+   - `/dev/sdd`: 1007G total, 1.3G used, 955G available, 1% usage.
+   - `/mnt/c`: 149G total, 117G used, 33G available, 79% usage.
+   - `/mnt/d`: 298G total, 244G used, 55G available, 82% usage.
+   - `/usr/lib/wsl/drivers`: 149G total, 117G used, 33G available, 79% usage.
+
+4. Inode Utilization:
+   - `/dev/sdd`: 67,108,864 inodes total, 44,968 used, 67,063,896 free, 1% usage.
+   - `rootfs`: 1,001,012 inodes total, 12 used, 1,001,000 free, 1% usage.
+   - `/run/credentials` entries and other tmpfs mounts also show very low inode utilization.
+   - Mounted Windows paths (`/mnt/c` and `/mnt/d`) show special inode counts and are not inode-limited in the same way as Linux filesystems.
+
+5. Mount Options:
+   - `/dev/sdd` on `/` type ext4 mounted with `(rw, relatime, discard, errors=remount-ro, data=ordered)`.
+   - `rootfs` on `/init` type rootfs mounted read-only with a fixed inode count.
+   - `devtmpfs`, `devpts`, `tmpfs`, `mqueue`, `hugetlbfs`, `sysfs`, `cgroup2`, `debugfs`, `tracefs`, `configfs`, `fusectl`, and `proc` are present as standard Linux runtime mounts.
+
+6. Storage Health Observations:
+   - The primary Linux root volume is in excellent health, with 1% used and abundant free capacity.
+   - Inode availability is likewise excellent, with virtually no risk of inode exhaustion.
+   - Windows-mounted volumes show higher utilization but remain below critical thresholds.
+
+7. Recommendations:
+   - Continue monitoring `/mnt/c` and `/mnt/d` usage as they are the most heavily consumed volumes.
+   - Maintain regular cleanup of temporary files and unused data on Windows mounts to avoid reaching higher utilization levels.

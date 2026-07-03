@@ -1,0 +1,11 @@
+Environment Verification Report
+
+1. Username: kevin_reynold
+2. User ID and Groups: uid=1000(kevin_reynold) gid=1000(kevin_reynold) groups=1000(kevin_reynold),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users)
+3. Current Shell: /bin/bash
+4. Current Working Directory: /home/kevin_reynold/Linux_Lab/Question1
+5. Workspace Contents: . , ..
+6. Network Connectivity: Successful. 4 packets transmitted, 4 received, 0.0% packet loss.
+
+Observations:
+The environment is correctly configured. My user is part of the standard Linux admin groups, and the default shell is configured to /bin/bash. The network verification confirms that the machine can communicate with external servers without packet loss.

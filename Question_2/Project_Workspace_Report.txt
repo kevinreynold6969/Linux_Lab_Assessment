@@ -1,0 +1,19 @@
+Secure Project Workspace Setup Report
+
+1. Directory Structure: 
+   - project_workspace/
+     - backups/
+     - docs/
+       - project_plan.txt
+     - src/
+       - main.c
+2. Umask Value: 0022
+3. File Permissions:
+   - Before modification (docs dir): drwxr-xr-x
+   - After modification (docs dir): drwx------
+   - project_plan.txt: -rw-r--r--
+   - main.c: -rw-r--r--
+4. Ownership: User is set to kevin_reynold and group is set to kevin_reynold.
+
+Explanation of Permissions:
+By setting the 'docs' directory permissions to 700, I have ensured that only the file owner can view, modify, or execute files within this directory. This protects sensitive project documentation from being accessed or tampered with by other users on the system.
